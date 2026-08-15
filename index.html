@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TempleInt Labs LLP — Devotional technology and craft, from Dharmapuri</title>
+  <meta name="description"
+    content="TempleInt Labs LLP builds Sriyam Shivam, devotional trip planning mapped to what you're carrying, and Sriyam Store, wooden frames and rack posters of deities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@300;400;500;600&family=Noto+Serif+Tamil:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --stone: #EDEFEC;
+      --paper: #F8F9F7;
+      --ink: #14201D;
+      --tank: #0F4F47;
+      --brass: #A8823C;
+      --muted: #6E7873;
+      --rule: #CFD4CF;
+      --display: "Marcellus", Georgia, serif;
+      --body: "Karla", system-ui, -apple-system, sans-serif;
+      --tamil: "Noto Serif Tamil", "Karla", serif;
+      --pad: clamp(20px, 5vw, 64px);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%
+    }
+
+    a {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--tank);
+      outline-offset: 3px
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: var(--pad);
+      padding-right: var(--pad)
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      font-weight: 400;
+      letter-spacing: -.01em;
+      margin: 0
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.14
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.3
+    }
+
+    p {
+      margin: 0 0 1em
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0 0 18px
+    }
+
+    .eyebrow .ta {
+      font-family: var(--tamil);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--tank);
+      font-size: 14px
+    }
+
+    .lede {
+      font-size: clamp(16px, 1.6vw, 18.5px);
+      color: #31403B;
+      max-width: 54ch
+    }
+
+    section {
+      padding: clamp(56px, 8vw, 100px) 0
+    }
+
+    .band {
+      background: var(--paper);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule)
+    }
+
+    .sec-head {
+      max-width: 62ch;
+      margin-bottom: clamp(30px, 4vw, 52px)
+    }
+
+    .sec-head p {
+      margin-top: 16px;
+      color: var(--muted);
+      max-width: 52ch
+    }
+
+    /* nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(237, 239, 236, .9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule)
+    }
+
+    .nav-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 66px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none
+    }
+
+    .logo-img {
+      display: block;
+      height: 32px;
+      width: auto
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: .2s
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      border-color: var(--brass)
+    }
+
+    @media(max-width:900px) {
+      .nav-links {
+        display: none
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--tank);
+      color: #F8F9F7;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: .03em;
+      padding: 11px 20px;
+      border-radius: 2px;
+      border: 1px solid var(--tank);
+      transition: .2s
+    }
+
+    .btn:hover {
+      background: #0B3D37;
+      border-color: #0B3D37
+    }
+
+    .btn.disabled {
+      background: transparent;
+      border-color: var(--rule);
+      color: var(--muted);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* hero */
+    .hero {
+      padding: clamp(48px, 7vw, 80px) 0 clamp(30px, 4vw, 44px)
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5.6vw, 60px);
+      line-height: 1.06;
+      max-width: 17ch;
+      margin-bottom: 22px
+    }
+
+    /* signature: intention mapper */
+    .mapper {
+      border-top: 1px solid var(--rule);
+      margin-top: clamp(40px, 6vw, 64px);
+      padding-top: 26px
+    }
+
+    .mapper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    .mapper-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 6px
+    }
+
+    .chip {
+      font-family: var(--body);
+      font-size: 14px;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 100px;
+      padding: 8px 17px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .chip:hover {
+      border-color: var(--brass)
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--tank);
+      border-color: var(--tank);
+      color: #F8F9F7
+    }
+
+    .route-svg .line {
+      fill: none;
+      stroke: var(--tank);
+      stroke-width: 1.4;
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: draw 1.9s cubic-bezier(.4, 0, .2, 1) forwards
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    .route-svg .stop {
+      fill: var(--stone);
+      stroke: var(--tank);
+      stroke-width: 1.4
+    }
+
+    .route-svg .dot {
+      fill: var(--brass)
+    }
+
+    .route-svg .nm {
+      font-family: var(--display);
+      font-size: 14px;
+      fill: var(--ink)
+    }
+
+    .route-svg .tw {
+      font-family: var(--body);
+      font-size: 9.5px;
+      fill: var(--muted);
+      letter-spacing: .12em
+    }
+
+    .route-svg .pin {
+      opacity: 0;
+      animation: fade .6s ease forwards
+    }
+
+    @keyframes fade {
+      to {
+        opacity: 1
+      }
+    }
+
+    .route-v {
+      display: none;
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0 0 0 20px;
+      border-left: 1px solid var(--rule)
+    }
+
+    .route-v li {
+      position: relative;
+      padding: 11px 0
+    }
+
+    .route-v li::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 18px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brass);
+      box-shadow: 0 0 0 3px var(--stone)
+    }
+
+    .route-v strong {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 17px;
+      display: block
+    }
+
+    .route-v span {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .mapper-foot {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 0 0
+    }
+
+    @media(max-width:760px) {
+      .route-svg {
+        display: none
+      }
+
+      .route-v {
+        display: block
+      }
+    }
+
+    /* ventures */
+    .venture {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center
+    }
+
+    .venture+.venture {
+      margin-top: clamp(56px, 8vw, 104px);
+      padding-top: clamp(56px, 8vw, 104px);
+      border-top: 1px solid var(--rule)
+    }
+
+    .venture.flip .v-art {
+      order: -1
+    }
+
+    @media(max-width:860px) {
+      .venture {
+        grid-template-columns: 1fr
+      }
+
+      .venture.flip .v-art {
+        order: 0
+      }
+    }
+
+    .v-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 600;
+      margin-bottom: 14px
+    }
+
+    .v-tag::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--brass)
+    }
+
+    .venture h2 {
+      margin-bottom: 16px
+    }
+
+    .v-url {
+      font-size: 14px;
+      color: var(--tank);
+      letter-spacing: .02em;
+      margin: 0 0 20px
+    }
+
+    .v-list {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 0;
+      border-top: 1px solid var(--rule)
+    }
+
+    .v-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 15px;
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 12px;
+      align-items: baseline
+    }
+
+    .v-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tank);
+      transform: translateY(-2px)
+    }
+
+    .v-art {
+      background: var(--stone);
+      border: 1px solid var(--rule);
+      padding: clamp(20px, 3vw, 36px)
+    }
+
+    .a-line {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.2
+    }
+
+    .a-tank {
+      fill: none;
+      stroke: var(--tank);
+      stroke-width: 1.2
+    }
+
+    .a-brass {
+      fill: var(--brass)
+    }
+
+    .a-cap {
+      font-family: var(--display);
+      font-size: 10px;
+      fill: var(--muted);
+      letter-spacing: .14em
+    }
+
+    .frames {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px
+    }
+
+    .frame-cap {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      margin: 9px 0 0;
+      letter-spacing: .04em
+    }
+
+    /* platform */
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(22px, 3vw, 44px)
+    }
+
+    @media(max-width:820px) {
+      .cols {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .col {
+      border-top: 1px solid var(--rule);
+      padding-top: 20px
+    }
+
+    .col h3 {
+      font-size: 19px;
+      margin-bottom: 10px
+    }
+
+    .col p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0
+    }
+
+    /* company */
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start
+    }
+
+    @media(max-width:820px) {
+      .two {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .dl {
+      margin: 0;
+      border-top: 1px solid var(--rule)
+    }
+
+    .dl div {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--rule)
+    }
+
+    .dl dt {
+      font-size: 11.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .dl dd {
+      margin: 0;
+      font-size: 15px
+    }
+
+    @media(max-width:480px) {
+      .dl div {
+        grid-template-columns: 1fr;
+        gap: 4px
+      }
+    }
+
+    /* cta */
+    .cta {
+      background: var(--tank);
+      color: #EDEFEC
+    }
+
+    .cta h2 {
+      color: #F8F9F7;
+      max-width: 18ch
+    }
+
+    .cta p {
+      color: #B9CBC7;
+      max-width: 46ch
+    }
+
+    .cta .btn {
+      background: #F8F9F7;
+      color: var(--tank);
+      border-color: #F8F9F7
+    }
+
+    .cta .btn:hover {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #14201D
+    }
+
+    .cta a.mail {
+      color: #F8F9F7;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(248, 249, 247, .4)
+    }
+
+    footer {
+      padding: 36px 0;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .foot-in {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    footer a {
+      text-decoration: none
+    }
+
+    footer a:hover {
+      color: var(--ink)
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s ease, transform .6s ease
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .rv {
+        opacity: 1;
+        transform: none
+      }
+
+      .route-svg .line {
+        stroke-dashoffset: 0
+      }
+
+      .route-svg .pin {
+        opacity: 1
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#top"><img src="TempleInt Labs-logo.png" alt="TempleInt Labs" class="logo-img"></a>
+      <nav class="nav-links">
+        <a href="#ventures">Ventures</a>
+        <a href="#shivam">Sriyam Shivam</a>
+        <a href="#store">Sriyam Store</a>
+        <a href="#company">Company</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#ventures">Our ventures</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="ta"></span> &nbsp;·&nbsp; TempleInt Labs LLP · Dharmapuri, Tamil Nadu</p>
+        <h1>Devotion is personal. The trip and the object should be too.</h1>
+        <p class="lede">TempleInt Labs builds two ventures around one idea: start from what a person is actually
+          carrying, and everything else follows — which temples, which dates, and what they keep at home afterwards.</p>
+        <p style="margin-top:26px"><a class="btn" href="#ventures">See both ventures</a></p>
+
+        <div class="mapper">
+          <div class="mapper-head">
+            <p class="eyebrow" style="margin:0">Sriyam Shivam — how the mapping works</p>
+            <p>Pick what you're carrying</p>
+          </div>
+
+          <div class="chips" role="group" aria-label="Choose an intention">
+            <button class="chip" type="button" data-i="0" aria-pressed="true">Peace of mind</button>
+            <button class="chip" type="button" data-i="1" aria-pressed="false">Healing</button>
+            <button class="chip" type="button" data-i="2" aria-pressed="false">Marriage &amp; union</button>
+            <button class="chip" type="button" data-i="3" aria-pressed="false">A new beginning</button>
+          </div>
+
+          <div aria-live="polite">
+            <svg class="route-svg" id="routeSvg" viewBox="0 0 920 190" role="img"
+              aria-label="Temples mapped to the selected intention">
+              <path class="line" d="M80 110 C 220 44, 300 44, 440 96 S 660 158, 840 92" />
+              <g class="pin" style="animation-delay:.7s">
+                <circle class="stop" cx="80" cy="110" r="6" />
+                <circle class="dot" cx="80" cy="110" r="2.2" />
+                <text class="nm" id="n0" x="80" y="142" text-anchor="middle">Arunachaleswarar</text>
+                <text class="tw" id="t0" x="80" y="158" text-anchor="middle">THIRUVANNAMALAI</text>
+              </g>
+              <g class="pin" style="animation-delay:1s">
+                <circle class="stop" cx="440" cy="96" r="6" />
+                <circle class="dot" cx="440" cy="96" r="2.2" />
+                <text class="nm" id="n1" x="440" y="70" text-anchor="middle">Nataraja</text>
+                <text class="tw" id="t1" x="440" y="52" text-anchor="middle">CHIDAMBARAM</text>
+              </g>
+              <g class="pin" style="animation-delay:1.3s">
+                <circle class="stop" cx="840" cy="92" r="6" />
+                <circle class="dot" cx="840" cy="92" r="2.2" />
+                <text class="nm" id="n2" x="840" y="124" text-anchor="middle">Uthirapatheeswarar</text>
+                <text class="tw" id="t2" x="840" y="140" text-anchor="middle">THIRUCHENGAATANKUDI</text>
+              </g>
+            </svg>
+
+            <ol class="route-v" id="routeList">
+              <li><strong>Arunachaleswarar</strong><span>Thiruvannamalai</span></li>
+              <li><strong>Nataraja</strong><span>Chidambaram</span></li>
+              <li><strong>Uthirapatheeswarar</strong><span>Thiruvottiyur</span></li>
+            </ol>
+          </div>
+
+          <p class="mapper-foot">Then pick your dates — cabs, stays and darshan timings are booked around them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENTURES -->
+    <section id="ventures" class="band">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="eyebrow">Ventures</p>
+          <h2>Two companies, one temple map underneath.</h2>
+          <p>Sriyam Shivam gets you there. Sriyam Store gives you something to bring back. Both run on the same temple
+            and deity research we maintain in house.</p>
+        </div>
+
+        <div class="venture rv" id="shivam">
+          <div>
+            <span class="v-tag">Venture 01 · Travel</span>
+            <h2>Sriyam Shivam</h2>
+            <p class="v-url">sriyamshivam.in</p>
+            <p class="lede">Most pilgrimage booking starts with a destination. Ours starts with a reason. Tell it what
+              you're carrying and it builds the route around that — then handles everything you'd otherwise call five
+              people about.</p>
+            <ul class="v-list">
+              <li><span>Enter your intention; our mapping engine matches it to temples with the right sthala
+                  tradition</span></li>
+              <li><span>Give your convenient dates — the route is ordered to fit them, not the other way round</span>
+              </li>
+              <li><span>Cabs, stays and drivers booked on one confirmation</span></li>
+              <li><span>Darshan timings, dress rules and travel legs in a single day-by-day plan</span></li>
+            </ul>
+            <a class="btn" href="https://sriyamshivam.in" target="_blank" rel="noopener">Visit sriyamshivam.in</a>
+          </div>
+          <div class="v-art">
+            <svg viewBox="0 0 420 300" role="img"
+              aria-label="Diagram: an intention resolving into a route of temples, days and bookings">
+              <rect x="20" y="16" width="152" height="34" rx="17" class="a-tank" />
+              <text x="96" y="38" text-anchor="middle" font-family="Karla" font-size="13" fill="#0F4F47">your
+                intention</text>
+              <path class="a-line" d="M96 50 V88" stroke-dasharray="3 4" />
+              <g class="a-line">
+                <path d="M40 110 H380" />
+                <path d="M40 104 V116 M380 104 V116" />
+              </g>
+              <circle class="a-brass" cx="90" cy="110" r="4" />
+              <circle class="a-brass" cx="205" cy="110" r="4" />
+              <circle class="a-brass" cx="320" cy="110" r="4" />
+              <text class="a-cap" x="90" y="134" text-anchor="middle">TEMPLE 01</text>
+              <text class="a-cap" x="205" y="134" text-anchor="middle">TEMPLE 02</text>
+              <text class="a-cap" x="320" y="134" text-anchor="middle">TEMPLE 03</text>
+              <g class="a-line">
+                <rect x="40" y="166" width="340" height="44" />
+                <path d="M125 166 V210 M210 166 V210 M295 166 V210" />
+              </g>
+              <text class="a-cap" x="82" y="193" text-anchor="middle">DAY 1</text>
+              <text class="a-cap" x="167" y="193" text-anchor="middle">DAY 2</text>
+              <text class="a-cap" x="252" y="193" text-anchor="middle">DAY 3</text>
+              <text class="a-cap" x="337" y="193" text-anchor="middle">DAY 4</text>
+              <g class="a-tank">
+                <rect x="40" y="240" width="102" height="30" />
+                <rect x="159" y="240" width="102" height="30" />
+                <rect x="278" y="240" width="102" height="30" />
+              </g>
+              <text class="a-cap" x="91" y="259" text-anchor="middle">CAB</text>
+              <text class="a-cap" x="210" y="259" text-anchor="middle">STAY</text>
+              <text class="a-cap" x="329" y="259" text-anchor="middle">DARSHAN</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="venture flip rv" id="store">
+          <div>
+            <span class="v-tag">Venture 02 · Craft</span>
+            <h2>Sriyam Store</h2>
+            <p class="v-url">sriyam.store</p>
+            <p class="lede">Wooden frames and rack posters of deities, made to sit in a home pooja space rather than a
+              gallery. Thyagarajar, Uthirapatheeswarar, Natarajar, and the three Shaktis — Icha, Kriya and Gnana.</p>
+            <ul class="v-list">
+              <li><span>Solid wood frames, finished by hand</span></li>
+              <li><span>Rack posters that stand on a shelf or altar — no wall drilling</span></li>
+              <li><span>Deities drawn from the same temple research behind our routes</span></li>
+              <li><span>Made in Tamil Nadu, shipped across India</span></li>
+            </ul>
+            <span class="btn disabled">Coming soon</span>
+          </div>
+          <div class="v-art">
+            <div class="frames">
+              <div>
+                <svg viewBox="0 0 150 200" role="img" aria-label="Framed poster, Natarajar">
+                  <rect x="4" y="4" width="142" height="192" class="a-brass" opacity=".18" />
+                  <rect x="14" y="14" width="122" height="172" fill="#FCFCFB" stroke="#E4E7E3" />
+                  <g class="a-line">
+                    <circle cx="75" cy="92" r="42" />
+                    <path d="M75 62 V122 M52 76 L98 108 M98 76 L52 108" />
+                  </g>
+                  <circle cx="75" cy="92" r="9" fill="#0F4F47" />
+                  <path class="a-line" d="M46 152 H104" />
+                </svg>
+                <p class="frame-cap">Natarajar</p>
+              </div>
+              <div>
+                <svg viewBox="0 0 150 200" role="img" aria-label="Framed poster, Thyagarajar">
+                  <rect x="4" y="4" width="142" height="192" class="a-brass" opacity=".18" />
+                  <rect x="14" y="14" width="122" height="172" fill="#FCFCFB" stroke="#E4E7E3" />
+                  <g class="a-line">
+                    <path d="M75 52 L104 92 L75 132 L46 92 Z" />
+                    <path d="M75 68 L92 92 L75 116 L58 92 Z" />
+                  </g>
+                  <circle class="a-brass" cx="75" cy="92" r="5" />
+                  <path class="a-line" d="M46 152 H104" />
+                </svg>
+                <p class="frame-cap">Thyagarajar</p>
+              </div>
+              <div>
+                <svg viewBox="0 0 150 200" role="img" aria-label="Framed poster, the three Shaktis">
+                  <rect x="4" y="4" width="142" height="192" class="a-brass" opacity=".18" />
+                  <rect x="14" y="14" width="122" height="172" fill="#FCFCFB" stroke="#E4E7E3" />
+                  <g class="a-tank">
+                    <circle cx="75" cy="70" r="20" />
+                    <circle cx="57" cy="104" r="20" />
+                    <circle cx="93" cy="104" r="20" />
+                  </g>
+                  <circle class="a-brass" cx="75" cy="92" r="4" />
+                  <path class="a-line" d="M46 152 H104" />
+                </svg>
+                <p class="frame-cap">Icha · Kriya · Gnana</p>
+              </div>
+            </div>
+            <p class="frame-cap" style="margin-top:16px">Wooden frames and rack posters · sriyam.store</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM -->
+    <section id="platform">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="eyebrow">What we share</p>
+          <h2>The part our customers never see.</h2>
+          <p>Both ventures are thin layers over the same three assets. That's the reason they sit under one company.</p>
+        </div>
+        <div class="cols">
+          <div class="col rv">
+            <h3>Temple record</h3>
+            <p>Sthala history, presiding deities, timings, festival calendars and access notes — maintained by us, not
+              scraped.</p>
+          </div>
+          <div class="col rv">
+            <h3>Mapping engine</h3>
+            <p>Turns a stated intention and a set of dates into an ordered, drivable route rather than a list of
+              suggestions.</p>
+          </div>
+          <div class="col rv">
+            <h3>Craft &amp; supply</h3>
+            <p>Wood, print and finishing partners in Tamil Nadu, plus the cab and stay network the routes run on.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPANY -->
+    <section id="company" class="band">
+      <div class="wrap two">
+        <div class="rv">
+          <p class="eyebrow">Company</p>
+          <h2>Built in Dharmapuri, for temples across Tamil Nadu.</h2>
+          <p class="lede">TempleInt Labs LLP is a registered limited liability partnership. We build and operate our own
+            ventures rather than taking client work, and we keep the research, the engine and the making in house.</p>
+        </div>
+        <dl class="dl rv">
+          <div>
+            <dt>Entity</dt>
+            <dd>TempleInt Labs LLP</dd>
+          </div>
+          <div>
+            <dt>Registered office</dt>
+            <dd>Dharmapuri, Tamil Nadu, India</dd>
+          </div>
+          <div>
+            <dt>Ventures</dt>
+            <dd>Sriyam Shivam · Sriyam Store</dd>
+          </div>
+          <div>
+            <dt>Sector</dt>
+            <dd>Devotional travel and craft</dd>
+          </div>
+          <div>
+            <dt>Enquiries</dt>
+            <dd>Partnerships, temple tie-ups, trade orders</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="cta">
+      <div class="wrap two">
+        <div class="rv">
+          <p class="eyebrow" style="color:#8FA9A4">Contact</p>
+          <h2>Work with TempleInt Labs.</h2>
+          <p>Temple tie-ups, travel partners, retail stockists and press — write to us and we'll come back within two
+            working days.</p>
+        </div>
+        <div class="rv">
+          <dl class="dl" style="border-color:rgba(248,249,247,.22)">
+            <div style="border-color:rgba(248,249,247,.22)">
+              <dt style="color:#8FA9A4">Email</dt>
+              <dd><a class="mail" href="mailto:sridhar.g@templeint.in">sridhar.g@templeint.in</a></dd>
+            </div>
+            <div style="border-color:rgba(248,249,247,.22)">
+              <dt style="color:#8FA9A4">Mobile</dt>
+              <dd><a class="mail" href="tel:+918870308265">+91 8870308265</a></dd>
+            </div>
+            <div style="border-color:rgba(248,249,247,.22)">
+              <dt style="color:#8FA9A4">Office</dt>
+              <dd>Dharmapuri, Tamil Nadu</dd>
+            </div>
+            <div style="border-color:rgba(248,249,247,.22)">
+              <dt style="color:#8FA9A4">Ventures</dt>
+              <dd><a class="mail" href="https://sriyamshivam.in" target="_blank" rel="noopener">sriyamshivam.in</a>
+                &nbsp;·&nbsp; <span style="opacity: 0.6">sriyam.store (Coming soon)</span></dd>
+            </div>
+          </dl>
+          <p style="margin-top:26px"><a class="btn" href="mailto:sridhar.g@templeint.in">Write to us</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <span>© 2026 TempleInt Labs LLP · Dharmapuri, Tamil Nadu</span>
+      <span><a href="https://sriyamshivam.in" target="_blank" rel="noopener">sriyamshivam.in</a> · <span
+          style="opacity: 0.6">sriyam.store (Coming soon)</span> · <a href="#contact">Contact</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ROUTES = [
+        [["Arunachaleswarar", "THIRUVANNAMALAI"], ["Nataraja", "CHIDAMBARAM"], ["Uthirapatheeswarar", "THIRUVOTTIYUR"]],
+        [["Vaidyanathar", "VAITHEESWARAN KOIL"], ["Saneeswarar", "THIRUNALLAR"], ["Swaminathar", "SWAMIMALAI"]],
+        [["Kalyanasundarar", "THIRUMANANCHERI"], ["Meenakshi", "MADURAI"], ["Thyagarajar", "THIRUVARUR"]],
+        [["Karpaga Vinayagar", "PILLAYARPATTI"], ["Dandayudhapani", "PALANI"], ["Subramanya", "THIRUTHANI"]]
+      ];
+      var svg = document.getElementById('routeSvg'),
+        list = document.getElementById('routeList'),
+        chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+
+      function render(i) {
+        var r = ROUTES[i];
+        var clone = svg.cloneNode(true);
+        svg.parentNode.replaceChild(clone, svg);
+        svg = clone;
+        for (var s = 0; s < 3; s++) {
+          svg.querySelector('#n' + s).textContent = r[s][0];
+          svg.querySelector('#t' + s).textContent = r[s][1];
+        }
+        list.innerHTML = r.map(function (x) {
+          return '<li><strong>' + x[0] + '</strong><span>' + x[1] + '</span></li>';
+        }).join('');
+      }
+
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false') });
+          render(parseInt(c.getAttribute('data-i'), 10));
+        });
+      });
+
+      var els = document.querySelectorAll('.rv');
+      if (!('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(els, function (e) { e.classList.add('in') });
+      } else {
+        var io = new IntersectionObserver(function (en) {
+          en.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+        Array.prototype.forEach.call(els, function (e) { io.observe(e) });
+      }
+    })();
+  </script>
+</body>
+
+</html>
